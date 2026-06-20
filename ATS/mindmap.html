@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #0e1117;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "white"}, "id": "Resume Analysis", "label": "Resume Analysis", "shape": "dot", "size": 30}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Strengths", "label": "Strengths", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Aspiring Artificial Intelligence and Machine Learning Engineer", "label": "Aspiring Artificial Intelligence and Machine Learning Engineer", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Strong foundations in Data Structures \u0026 Algorithms", "label": "Strong foundations in Data Structures \u0026 Algorithms", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Proficiency in C++ and Python programming", "label": "Proficiency in C++ and Python programming", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Experience with Object-Oriented Programming (OOP)", "label": "Experience with Object-Oriented Programming (OOP)", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Interest in Scalable Computing", "label": "Interest in Scalable Computing", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Interest in High-Performance Computing", "label": "Interest in High-Performance Computing", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Mention of Cloud Technologies/Cloud-Native interest", "label": "Mention of Cloud Technologies/Cloud-Native interest", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Strong Problem-Solving Skills", "label": "Strong Problem-Solving Skills", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Weaknesses", "label": "Weaknesses", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Significant mismatch in required experience level (0-1 year vs. 5+ years required by JD).", "label": "Significant mismatch in required experience level (0-1 year vs. 5+ years required by JD).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Lack of specific work experience beyond general academic projects.", "label": "Lack of specific work experience beyond general academic projects.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Absence of detailed project descriptions demonstrating practical application of AI/ML skills.", "label": "Absence of detailed project descriptions demonstrating practical application of AI/ML skills.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "No explicit mention of specific deep learning frameworks (TensorFlow, Keras, PyTorch, Caffe, ONNX).", "label": "No explicit mention of specific deep learning frameworks (TensorFlow, Keras, PyTorch, Caffe, ONNX).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Missing experience in optimizing DNN Layers for GPU or other DSPs.", "label": "Missing experience in optimizing DNN Layers for GPU or other DSPs.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "No understanding or experience with compilers infrastructure like LLVM and MLIR.", "label": "No understanding or experience with compilers infrastructure like LLVM and MLIR.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "No explicit mention of strong OS fundamentals or knowledge of CPU/GPU architecture.", "label": "No explicit mention of strong OS fundamentals or knowledge of CPU/GPU architecture.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Lack of familiarity with state-of-the-art CNN/LSTM/Transformers architectures.", "label": "Lack of familiarity with state-of-the-art CNN/LSTM/Transformers architectures.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "General \u0027Academic Qualification\u0027 without mentioning a degree title (e.g., B.E./B.Tech in CS/EE).", "label": "General \u0027Academic Qualification\u0027 without mentioning a degree title (e.g., B.E./B.Tech in CS/EE).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "No specific certifications are listed, despite mentioning \u0027certifications\u0027 in work experience.", "label": "No specific certifications are listed, despite mentioning \u0027certifications\u0027 in work experience.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Missing Skills", "label": "Missing Skills", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "5+ Years of Experience in developing or using deep learning frameworks (e.g. TensorFlow, Keras, PyTorch, Caffe, ONNX)", "label": "5+ Years of Experience in developing or using deep learning frameworks (e.g. TensorFlow, Keras, PyTorch, Caffe, ONNX)", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Proven experience in optimizing DNN Layers for GPU or other DSPs", "label": "Proven experience in optimizing DNN Layers for GPU or other DSPs", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Understanding of compilers infrastructure like LLVM and MLIR", "label": "Understanding of compilers infrastructure like LLVM and MLIR", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Strong OS fundamentals", "label": "Strong OS fundamentals", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Knowledge of CPU/GPU architecture", "label": "Knowledge of CPU/GPU architecture", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Familiarity with state-of-the-art CNN/LSTM/Transformers architecture", "label": "Familiarity with state-of-the-art CNN/LSTM/Transformers architecture", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Experience with NVIDIA GPU and Deep learning accelerators (DLA)", "label": "Experience with NVIDIA GPU and Deep learning accelerators (DLA)", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Experience in developing solutions for ADAS Systems", "label": "Experience in developing solutions for ADAS Systems", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Experience in developing SDKs/Frameworks to accelerate LLMs for NVIDIA Drive Platform", "label": "Experience in developing SDKs/Frameworks to accelerate LLMs for NVIDIA Drive Platform", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Conducting benchmarking and evaluation activities (inference latency, accuracy, power consumption)", "label": "Conducting benchmarking and evaluation activities (inference latency, accuracy, power consumption)", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Missing Projects", "label": "Missing Projects", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects demonstrating 5+ years of experience with deep learning frameworks.", "label": "Projects demonstrating 5+ years of experience with deep learning frameworks.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects showcasing optimization of DNN layers for GPU or other DSPs.", "label": "Projects showcasing optimization of DNN layers for GPU or other DSPs.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects involving LLVM and MLIR compilers infrastructure.", "label": "Projects involving LLVM and MLIR compilers infrastructure.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects demonstrating strong OS fundamentals and CPU/GPU architecture knowledge.", "label": "Projects demonstrating strong OS fundamentals and CPU/GPU architecture knowledge.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects utilizing state-of-the-art CNN/LSTM/Transformers architectures.", "label": "Projects utilizing state-of-the-art CNN/LSTM/Transformers architectures.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects related to NVIDIA GPU and Deep Learning Accelerators (DLA).", "label": "Projects related to NVIDIA GPU and Deep Learning Accelerators (DLA).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects focused on ADAS Systems, LLMs, or In-Car Infotainment.", "label": "Projects focused on ADAS Systems, LLMs, or In-Car Infotainment.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Projects including benchmarking and evaluation activities (inference latency, accuracy, power consumption).", "label": "Projects including benchmarking and evaluation activities (inference latency, accuracy, power consumption).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Missing Certifications", "label": "Missing Certifications", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Specific certifications relevant to Deep Learning, AI/ML, GPU programming, or NVIDIA technologies (e.g., NVIDIA DLI certifications).", "label": "Specific certifications relevant to Deep Learning, AI/ML, GPU programming, or NVIDIA technologies (e.g., NVIDIA DLI certifications).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "ATS Keywords", "label": "ATS Keywords", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Artificial Intelligence", "label": "Artificial Intelligence", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Machine Learning", "label": "Machine Learning", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Deep Learning", "label": "Deep Learning", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "GPU", "label": "GPU", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DLA", "label": "DLA", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "ADAS Systems", "label": "ADAS Systems", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "LLMs", "label": "LLMs", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "NVIDIA Drive Platform", "label": "NVIDIA Drive Platform", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "TensorFlow", "label": "TensorFlow", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Keras", "label": "Keras", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "PyTorch", "label": "PyTorch", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Caffe", "label": "Caffe", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "ONNX", "label": "ONNX", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DNN Layers", "label": "DNN Layers", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "LLVM", "label": "LLVM", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "MLIR", "label": "MLIR", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C++", "label": "C++", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C", "label": "C", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Data Structures", "label": "Data Structures", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "OS fundamentals", "label": "OS fundamentals", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "CPU architecture", "label": "CPU architecture", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "GPU architecture", "label": "GPU architecture", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "CNN", "label": "CNN", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "LSTM", "label": "LSTM", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Transformers", "label": "Transformers", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Scalable Computing", "label": "Scalable Computing", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Benchmarking", "label": "Benchmarking", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Inference Latency", "label": "Inference Latency", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Accuracy", "label": "Accuracy", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Power Consumption", "label": "Power Consumption", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Software Engineering", "label": "Software Engineering", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Improvement Plan", "label": "Improvement Plan", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Adjust Career Objective:** Rephrase to focus on a more entry-level or internship role, given the current academic standing, while still aligning with NVIDIA\u0027s mission.", "label": "**Adjust Career Objective:** Rephrase to focus on a more entry-level or internship role, given the current academic standing, while still aligning with NVIDIA\u0027s mission.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Create a \u0027Projects\u0027 Section:** Detail specific academic or personal projects related to AI/ML. For each project, describe the problem, the technologies used (including any deep learning frameworks like PyTorch/TensorFlow), the approach, and quantifiable results/impact. Highlight any projects involving GPUs, optimization, or relevant architectures.", "label": "**Create a \u0027Projects\u0027 Section:** Detail specific academic or personal projects related to AI/ML. For each project, describe the problem, the technologies used (including any deep learning frameworks like PyTorch/TensorFlow), the approach, and quantifiable results/impact. Highlight any projects involving GPUs, optimization, or relevant architectures.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Gain and Highlight Specific Skills:** Actively learn and apply deep learning frameworks (TensorFlow, PyTorch). Engage in projects that involve optimizing DNN layers for specific hardware (even simulated), and explore LLVM/MLIR concepts. Study OS fundamentals and CPU/GPU architecture in more detail.", "label": "**Gain and Highlight Specific Skills:** Actively learn and apply deep learning frameworks (TensorFlow, PyTorch). Engage in projects that involve optimizing DNN layers for specific hardware (even simulated), and explore LLVM/MLIR concepts. Study OS fundamentals and CPU/GPU architecture in more detail.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Showcase Relevant Architectures:** Incorporate knowledge of CNN, LSTM, and Transformer architectures into project descriptions or a dedicated \u0027Technical Skills\u0027 section.", "label": "**Showcase Relevant Architectures:** Incorporate knowledge of CNN, LSTM, and Transformer architectures into project descriptions or a dedicated \u0027Technical Skills\u0027 section.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**List Specific Certifications:** If any certifications exist (especially from NVIDIA DLI or other reputable AI/ML platforms), list them with dates. If not, consider pursuing relevant ones.", "label": "**List Specific Certifications:** If any certifications exist (especially from NVIDIA DLI or other reputable AI/ML platforms), list them with dates. If not, consider pursuing relevant ones.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Elaborate on \u0027Work Experience\u0027:** The current description is too generic. If there are no formal internships, consider renaming this section to \u0027Relevant Experience\u0027 or \u0027Projects\u0027 and providing more depth on \u0027academic projects, certifications, and hands-on learning.\u0027", "label": "**Elaborate on \u0027Work Experience\u0027:** The current description is too generic. If there are no formal internships, consider renaming this section to \u0027Relevant Experience\u0027 or \u0027Projects\u0027 and providing more depth on \u0027academic projects, certifications, and hands-on learning.\u0027", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Quantify Achievements:** For any projects or experience, use numbers and metrics to demonstrate impact (e.g., \u0027achieved X% accuracy,\u0027 \u0027reduced processing time by Y\u0027).", "label": "**Quantify Achievements:** For any projects or experience, use numbers and metrics to demonstrate impact (e.g., \u0027achieved X% accuracy,\u0027 \u0027reduced processing time by Y\u0027).", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Tailor Skills:** While \u0027Java Programming\u0027 and \u0027Front-End Development Basics\u0027 are good to have, they are less critical for this specific role. Consider prioritizing C++, Python, and AI/ML specific tools in your skill emphasis.", "label": "**Tailor Skills:** While \u0027Java Programming\u0027 and \u0027Front-End Development Basics\u0027 are good to have, they are less critical for this specific role. Consider prioritizing C++, Python, and AI/ML specific tools in your skill emphasis.", "shape": "dot"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "**Specify Academic Qualification:** Clearly state the degree being pursued (e.g., Bachelor of Engineering in Computer Engineering/Science) and the expected graduation year.", "label": "**Specify Academic Qualification:** Clearly state the degree being pursued (e.g., Bachelor of Engineering in Computer Engineering/Science) and the expected graduation year.", "shape": "dot"}]);
+                  edges = new vis.DataSet([{"from": "Resume Analysis", "to": "Strengths"}, {"from": "Strengths", "to": "Aspiring Artificial Intelligence and Machine Learning Engineer"}, {"from": "Strengths", "to": "Strong foundations in Data Structures \u0026 Algorithms"}, {"from": "Strengths", "to": "Proficiency in C++ and Python programming"}, {"from": "Strengths", "to": "Experience with Object-Oriented Programming (OOP)"}, {"from": "Strengths", "to": "Interest in Scalable Computing"}, {"from": "Strengths", "to": "Interest in High-Performance Computing"}, {"from": "Strengths", "to": "Mention of Cloud Technologies/Cloud-Native interest"}, {"from": "Strengths", "to": "Strong Problem-Solving Skills"}, {"from": "Resume Analysis", "to": "Weaknesses"}, {"from": "Weaknesses", "to": "Significant mismatch in required experience level (0-1 year vs. 5+ years required by JD)."}, {"from": "Weaknesses", "to": "Lack of specific work experience beyond general academic projects."}, {"from": "Weaknesses", "to": "Absence of detailed project descriptions demonstrating practical application of AI/ML skills."}, {"from": "Weaknesses", "to": "No explicit mention of specific deep learning frameworks (TensorFlow, Keras, PyTorch, Caffe, ONNX)."}, {"from": "Weaknesses", "to": "Missing experience in optimizing DNN Layers for GPU or other DSPs."}, {"from": "Weaknesses", "to": "No understanding or experience with compilers infrastructure like LLVM and MLIR."}, {"from": "Weaknesses", "to": "No explicit mention of strong OS fundamentals or knowledge of CPU/GPU architecture."}, {"from": "Weaknesses", "to": "Lack of familiarity with state-of-the-art CNN/LSTM/Transformers architectures."}, {"from": "Weaknesses", "to": "General \u0027Academic Qualification\u0027 without mentioning a degree title (e.g., B.E./B.Tech in CS/EE)."}, {"from": "Weaknesses", "to": "No specific certifications are listed, despite mentioning \u0027certifications\u0027 in work experience."}, {"from": "Resume Analysis", "to": "Missing Skills"}, {"from": "Missing Skills", "to": "5+ Years of Experience in developing or using deep learning frameworks (e.g. TensorFlow, Keras, PyTorch, Caffe, ONNX)"}, {"from": "Missing Skills", "to": "Proven experience in optimizing DNN Layers for GPU or other DSPs"}, {"from": "Missing Skills", "to": "Understanding of compilers infrastructure like LLVM and MLIR"}, {"from": "Missing Skills", "to": "Strong OS fundamentals"}, {"from": "Missing Skills", "to": "Knowledge of CPU/GPU architecture"}, {"from": "Missing Skills", "to": "Familiarity with state-of-the-art CNN/LSTM/Transformers architecture"}, {"from": "Missing Skills", "to": "Experience with NVIDIA GPU and Deep learning accelerators (DLA)"}, {"from": "Missing Skills", "to": "Experience in developing solutions for ADAS Systems"}, {"from": "Missing Skills", "to": "Experience in developing SDKs/Frameworks to accelerate LLMs for NVIDIA Drive Platform"}, {"from": "Missing Skills", "to": "Conducting benchmarking and evaluation activities (inference latency, accuracy, power consumption)"}, {"from": "Resume Analysis", "to": "Missing Projects"}, {"from": "Missing Projects", "to": "Projects demonstrating 5+ years of experience with deep learning frameworks."}, {"from": "Missing Projects", "to": "Projects showcasing optimization of DNN layers for GPU or other DSPs."}, {"from": "Missing Projects", "to": "Projects involving LLVM and MLIR compilers infrastructure."}, {"from": "Missing Projects", "to": "Projects demonstrating strong OS fundamentals and CPU/GPU architecture knowledge."}, {"from": "Missing Projects", "to": "Projects utilizing state-of-the-art CNN/LSTM/Transformers architectures."}, {"from": "Missing Projects", "to": "Projects related to NVIDIA GPU and Deep Learning Accelerators (DLA)."}, {"from": "Missing Projects", "to": "Projects focused on ADAS Systems, LLMs, or In-Car Infotainment."}, {"from": "Missing Projects", "to": "Projects including benchmarking and evaluation activities (inference latency, accuracy, power consumption)."}, {"from": "Resume Analysis", "to": "Missing Certifications"}, {"from": "Missing Certifications", "to": "Specific certifications relevant to Deep Learning, AI/ML, GPU programming, or NVIDIA technologies (e.g., NVIDIA DLI certifications)."}, {"from": "Resume Analysis", "to": "ATS Keywords"}, {"from": "ATS Keywords", "to": "Artificial Intelligence"}, {"from": "ATS Keywords", "to": "Machine Learning"}, {"from": "ATS Keywords", "to": "Deep Learning"}, {"from": "ATS Keywords", "to": "GPU"}, {"from": "ATS Keywords", "to": "DLA"}, {"from": "ATS Keywords", "to": "ADAS Systems"}, {"from": "ATS Keywords", "to": "LLMs"}, {"from": "ATS Keywords", "to": "NVIDIA Drive Platform"}, {"from": "ATS Keywords", "to": "TensorFlow"}, {"from": "ATS Keywords", "to": "Keras"}, {"from": "ATS Keywords", "to": "PyTorch"}, {"from": "ATS Keywords", "to": "Caffe"}, {"from": "ATS Keywords", "to": "ONNX"}, {"from": "ATS Keywords", "to": "DNN Layers"}, {"from": "ATS Keywords", "to": "LLVM"}, {"from": "ATS Keywords", "to": "MLIR"}, {"from": "ATS Keywords", "to": "C++"}, {"from": "ATS Keywords", "to": "C"}, {"from": "ATS Keywords", "to": "Data Structures"}, {"from": "ATS Keywords", "to": "OS fundamentals"}, {"from": "ATS Keywords", "to": "CPU architecture"}, {"from": "ATS Keywords", "to": "GPU architecture"}, {"from": "ATS Keywords", "to": "CNN"}, {"from": "ATS Keywords", "to": "LSTM"}, {"from": "ATS Keywords", "to": "Transformers"}, {"from": "ATS Keywords", "to": "Scalable Computing"}, {"from": "ATS Keywords", "to": "Benchmarking"}, {"from": "ATS Keywords", "to": "Inference Latency"}, {"from": "ATS Keywords", "to": "Accuracy"}, {"from": "ATS Keywords", "to": "Power Consumption"}, {"from": "ATS Keywords", "to": "Software Engineering"}, {"from": "Resume Analysis", "to": "Improvement Plan"}, {"from": "Improvement Plan", "to": "**Adjust Career Objective:** Rephrase to focus on a more entry-level or internship role, given the current academic standing, while still aligning with NVIDIA\u0027s mission."}, {"from": "Improvement Plan", "to": "**Create a \u0027Projects\u0027 Section:** Detail specific academic or personal projects related to AI/ML. For each project, describe the problem, the technologies used (including any deep learning frameworks like PyTorch/TensorFlow), the approach, and quantifiable results/impact. Highlight any projects involving GPUs, optimization, or relevant architectures."}, {"from": "Improvement Plan", "to": "**Gain and Highlight Specific Skills:** Actively learn and apply deep learning frameworks (TensorFlow, PyTorch). Engage in projects that involve optimizing DNN layers for specific hardware (even simulated), and explore LLVM/MLIR concepts. Study OS fundamentals and CPU/GPU architecture in more detail."}, {"from": "Improvement Plan", "to": "**Showcase Relevant Architectures:** Incorporate knowledge of CNN, LSTM, and Transformer architectures into project descriptions or a dedicated \u0027Technical Skills\u0027 section."}, {"from": "Improvement Plan", "to": "**List Specific Certifications:** If any certifications exist (especially from NVIDIA DLI or other reputable AI/ML platforms), list them with dates. If not, consider pursuing relevant ones."}, {"from": "Improvement Plan", "to": "**Elaborate on \u0027Work Experience\u0027:** The current description is too generic. If there are no formal internships, consider renaming this section to \u0027Relevant Experience\u0027 or \u0027Projects\u0027 and providing more depth on \u0027academic projects, certifications, and hands-on learning.\u0027"}, {"from": "Improvement Plan", "to": "**Quantify Achievements:** For any projects or experience, use numbers and metrics to demonstrate impact (e.g., \u0027achieved X% accuracy,\u0027 \u0027reduced processing time by Y\u0027)."}, {"from": "Improvement Plan", "to": "**Tailor Skills:** While \u0027Java Programming\u0027 and \u0027Front-End Development Basics\u0027 are good to have, they are less critical for this specific role. Consider prioritizing C++, Python, and AI/ML specific tools in your skill emphasis."}, {"from": "Improvement Plan", "to": "**Specify Academic Qualification:** Clearly state the degree being pursued (e.g., Bachelor of Engineering in Computer Engineering/Science) and the expected graduation year."}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
